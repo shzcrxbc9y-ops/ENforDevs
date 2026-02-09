@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Настройки{% endblock %}
+{% block content %}
+<h1>Настройки</h1>
+<p class="lesson-desc">Управление профилем, темой, языком и паролем.</p>
+
+<section>
+    <h2 class="section-title">Профиль</h2>
+    <form method="post" class="settings-form">
+        <input type="hidden" name="action" value="profile">
+        <p>
+            <label for="display_name">Отображаемое имя:</label>
+            <input type="text" name="display_name" id="display_name" value="{{ settings.display_name|e }}" maxlength="100" placeholder="Как показывать в профиле">
+        </p>
+        <p>
+            <label for="email">Email (необязательно):</label>
+            <input type="email" name="email" id="email" value="{{ settings.email|e }}" maxlength="255" placeholder="email@example.com">
+        </p>
+        <button type="submit">Сохранить профиль</button>
+    </form>
+</section>
+
+<section>
+    <h2 class="section-title">Внешний вид</h2>
+    <form method="post" class="settings-form">
+        <input type="hidden" name="action" value="appearance">
+        <p>
+            <label for="theme">Тема:</label>
+            <select name="theme" id="theme">
+                <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Светлая</option>
+                <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>Тёмная</option>
+                <option value="auto" {% if settings.theme == 'auto' %}selected{% endif %}>Как в системе</option>
+            </select>
+        </p>
+        <p>
+            <label for="lang">Язык интерфейса:</label>
+            <select name="lang" id="lang">
+                <option value="ru" {% if settings.lang == 'ru' %}selected{% endif %}>Русский</option>
+                <option value="en" {% if settings.lang == 'en' %}selected{% endif %}>English</option>
+            </select>
+        </p>
+        <button type="submit">Сохранить</button>
+    </form>
+</section>
+
+<section>
+    <h2 class="section-title">Уведомления</h2>
+    <form method="post" class="settings-form">
+        <input type="hidden" name="action" value="notify">
+        <p>
+            <label><input type="checkbox" name="notify" {% if settings.notify %}checked{% endif %}> Включить уведомления (о новых ответах на форуме и т.п.)</label>
+        </p>
+        <button type="submit">Сохранить</button>
+    </form>
+</section>
+
+<section>
+    <h2 class="section-title">Сменить пароль</h2>
+    <form method="post" class="settings-form">
+        <input type="hidden" name="action" value="password">
+        <p>
+            <label for="current_password">Текущий пароль:</label>
+            <input type="password" name="current_password" id="current_password" required>
+        </p>
+        <p>
+            <label for="new_password">Новый пароль:</label>
+            <input type="password" name="new_password" id="new_password" required minlength="4">
+        </p>
+        <p>
+            <label for="confirm_password">Подтвердите новый пароль:</label>
+            <input type="password" name="confirm_password" id="confirm_password" required minlength="4">
+        </p>
+        <button type="submit">Изменить пароль</button>
+    </form>
+</section>
+{% endblock %}

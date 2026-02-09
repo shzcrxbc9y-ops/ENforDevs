@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Пользователи — Админ{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ url_for('admin') }}">← В админ-панель</a>
+</nav>
+<h1>Пользователи</h1>
+
+<section>
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Логин</th>
+                <th>Регистрация</th>
+                <th>Слов</th>
+                <th>Тем</th>
+                <th>Ответов</th>
+                <th>Последний вход</th>
+                <th>Админ</th>
+            </tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td><a href="{{ url_for('admin_user_detail', user_id=u.id) }}"><strong>{{ u.username }}</strong></a></td>
+                <td>{{ u.created_at[:10] if u.created_at else '—' }}</td>
+                <td>{{ u.words_count or 0 }}</td>
+                <td>{{ u.topics_count or 0 }}</td>
+                <td>{{ u.replies_count or 0 }}</td>
+                <td>{{ u.last_login[:16].replace('T', ' ') if u.last_login else '—' }}</td>
+                <td>{% if u.is_admin %}Да{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% if not users %}
+    <p class="empty-msg">Нет пользователей.</p>
+    {% endif %}
+</section>
+{% endblock %}

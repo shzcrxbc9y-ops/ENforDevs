@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Пользователь {{ user.username }} — Админ{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ url_for('admin') }}">← Админ</a>
+    <a href="{{ url_for('admin_users') }}">Пользователи</a>
+</nav>
+<h1>Пользователь: {{ user.username }}</h1>
+
+<section class="admin-user-main">
+    <h2 class="section-title">Данные аккаунта</h2>
+    <table class="word-table admin-table">
+        <tr><th>Поле</th><th>Значение</th></tr>
+        <tr><td>ID</td><td>{{ user.id }}</td></tr>
+        <tr><td>Логин</td><td><strong>{{ user.username }}</strong></td></tr>
+        <tr><td>Отображаемое имя</td><td>{{ user.display_name or '—' }}</td></tr>
+        <tr><td>Email</td><td>{{ user.email or '—' }}</td></tr>
+        <tr><td>Регистрация</td><td>{{ user.created_at[:19].replace('T', ' ') if user.created_at else '—' }}</td></tr>
+        <tr><td>Тема</td><td>{{ user.theme or 'light' }}</td></tr>
+        <tr><td>Язык</td><td>{{ user.lang or 'ru' }}</td></tr>
+        <tr><td>Уведомления</td><td>{{ 'Вкл' if user.notify else 'Выкл' }}</td></tr>
+        <tr><td>Админ</td><td>{% if user.is_admin %}Да{% else %}Нет{% endif %}</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2 class="section-title">Статистика</h2>
+    <div class="card-grid">
+        <div class="stat-card"><strong>{{ stats.words }}</strong> слов в словаре</div>
+        <div class="stat-card"><strong>{{ stats.lessons }}</strong> уроков пройдено</div>
+        <div class="stat-card"><strong>{{ stats.topics }}</strong> тем на форуме</div>
+        <div class="stat-card"><strong>{{ stats.replies }}</strong> ответов на форуме</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Слова в словаре (последние 100)</h2>
+    {% if words %}
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr><th>ID</th><th>Слово</th><th>Перевод</th><th>Пример</th><th>Тема</th></tr>
+            {% for w in words %}
+            <tr>
+                <td>{{ w.id }}</td>
+                <td>{{ w.word }}</td>
+                <td>{{ w.translation }}</td>
+                <td>{{ w.example or '—' }}</td>
+                <td>{{ w.topic or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-msg">Нет слов.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2 class="section-title">Темы на форуме (последние 30)</h2>
+    {% if topics %}
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr><th>ID</th><th>Категория</th><th>Заголовок</th><th>Дата</th></tr>
+            {% for t in topics %}
+            <tr>
+                <td>{{ t.id }}</td>
+                <td>{{ t.category }}</td>
+                <td>{{ t.title }}</td>
+                <td>{{ t.created_at[:16].replace('T', ' ') if t.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-msg">Нет тем.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2 class="section-title">Ответы на форуме (последние 50)</h2>
+    {% if replies %}
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr><th>ID</th><th>Тема</th><th>Текст</th><th>Дата</th></tr>
+            {% for r in replies %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.topic_title or '—' }}</td>
+                <td class="cell-preview">{{ (r.body or '')[:80] }}{% if (r.body or '')|length > 80 %}…{% endif %}</td>
+                <td>{{ r.created_at[:16].replace('T', ' ') if r.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-msg">Нет ответов.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2 class="section-title">История входов (последние 50)</h2>
+    {% if logins %}
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr><th>ID</th><th>IP</th><th>Дата и время</th><th>User-Agent</th></tr>
+            {% for L in logins %}
+            <tr>
+                <td>{{ L.id }}</td>
+                <td>{{ L.ip or '—' }}</td>
+                <td>{{ L.created_at[:19].replace('T', ' ') if L.created_at else '—' }}</td>
+                <td class="ua-cell">{{ (L.user_agent or '—')[:70] }}{% if (L.user_agent or '')|length > 70 %}…{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-msg">Записей о входах нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

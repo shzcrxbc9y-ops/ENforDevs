@@ -1,0 +1,13 @@
+# Render.com — деплой веб-сервиса
+# Документация: https://render.com/docs
+services:
+  - type: web
+    name: en-for-devs
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0

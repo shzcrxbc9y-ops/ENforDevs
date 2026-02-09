@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Английский язык{% endblock %}
+{% block content %}
+<h1>Английский язык</h1>
+<p class="subtitle">Уровни для программистов</p>
+
+<section>
+    <h2 class="section-title">Уровни курса</h2>
+    <ul class="levels levels-grid">
+        <li><a href="{{ url_for('lesson', lesson_id='a1-1') }}"><span class="level-badge a1">A1</span> Начальный — 4 урока</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='a2-1') }}"><span class="level-badge a2">A2</span> Элементарный — 4 урока</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='b1-1') }}"><span class="level-badge b1">B1</span> Средний — 4 урока</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='b2-1') }}"><span class="level-badge b2">B2</span> Выше среднего — 4 урока</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='c1-1') }}"><span class="level-badge c1">C1</span> Продвинутый — 4 урока</a></li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="section-title">Все уроки</h2>
+    <div class="lessons-list">
+        <div class="lesson-group">
+            <h3><span class="level-badge a1">A1</span> Начальный</h3>
+            <ul class="levels">
+                <li><a href="{{ url_for('lesson', lesson_id='a1-1') }}">Урок 1 — Базовые слова</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a1-2') }}">Урок 2 — Типы данных</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a1-3') }}">Урок 3 — Операции</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a1-4') }}">Урок 4 — Команды</a></li>
+            </ul>
+        </div>
+        <div class="lesson-group">
+            <h3><span class="level-badge a2">A2</span> Элементарный</h3>
+            <ul class="levels">
+                <li><a href="{{ url_for('lesson', lesson_id='a2-1') }}">Урок 1 — Структуры</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a2-2') }}">Урок 2 — Отладка</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a2-3') }}">Урок 3 — Файлы</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='a2-4') }}">Урок 4 — Сеть</a></li>
+            </ul>
+        </div>
+        <div class="lesson-group">
+            <h3><span class="level-badge b1">B1</span> Средний</h3>
+            <ul class="levels">
+                <li><a href="{{ url_for('lesson', lesson_id='b1-1') }}">Урок 1 — Алгоритмы</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b1-2') }}">Урок 2 — ООП</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b1-3') }}">Урок 3 — Разработка</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b1-4') }}">Урок 4 — Тестирование</a></li>
+            </ul>
+        </div>
+        <div class="lesson-group">
+            <h3><span class="level-badge b2">B2</span> Выше среднего</h3>
+            <ul class="levels">
+                <li><a href="{{ url_for('lesson', lesson_id='b2-1') }}">Урок 1 — Архитектура</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b2-2') }}">Урок 2 — DevOps</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b2-3') }}">Урок 3 — API</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='b2-4') }}">Урок 4 — Безопасность</a></li>
+            </ul>
+        </div>
+        <div class="lesson-group">
+            <h3><span class="level-badge c1">C1</span> Продвинутый</h3>
+            <ul class="levels">
+                <li><a href="{{ url_for('lesson', lesson_id='c1-1') }}">Урок 1 — Архитектура</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='c1-2') }}">Урок 2 — Паттерны</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='c1-3') }}">Урок 3 — Производительность</a></li>
+                <li><a href="{{ url_for('lesson', lesson_id='c1-4') }}">Урок 4 — Продвинутое</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">В каждом уроке</h2>
+    <div class="features-list">
+        <span>Теория</span>
+        <span>Чтение</span>
+        <span>Аудирование</span>
+        <span>Разговор</span>
+    </div>
+</section>
+{% endblock %}

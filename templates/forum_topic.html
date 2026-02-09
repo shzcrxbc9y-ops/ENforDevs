@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} — Форум{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ url_for('forum') }}">← К форуму</a>
+</nav>
+
+<article class="forum-topic-view">
+    <header class="topic-header">
+        <span class="topic-cat topic-cat-{{ topic.category }}">{{ category_names.get(topic.category, topic.category) }}</span>
+        <h1>{{ topic.title }}</h1>
+        <p class="topic-meta">Автор: <strong>{{ topic.username }}</strong> · {{ topic.created_at[:16].replace('T', ' ') if topic.created_at else topic.created_at }}</p>
+    </header>
+    <div class="topic-body">
+        {{ topic.body or '(без текста)' | e | replace('\n', '<br>') | safe }}
+    </div>
+</article>
+
+<section class="forum-replies">
+    <h2 class="section-title">Ответы ({{ replies|length }})</h2>
+    {% for r in replies %}
+    <div class="reply-card">
+        <p class="reply-meta"><strong>{{ r.username }}</strong> · {{ r.created_at[:16].replace('T', ' ') if r.created_at else r.created_at }}</p>
+        <div class="reply-body">{{ r.body | e | replace('\n', '<br>') | safe }}</div>
+    </div>
+    {% endfor %}
+</section>
+
+{% if session.get('user_id') %}
+<section class="forum-reply-form">
+    <h2 class="section-title">Ответить</h2>
+    <form method="post" action="{{ url_for('forum_reply', topic_id=topic.id) }}">
+        <textarea name="body" rows="4" placeholder="Напишите ответ..." required></textarea>
+        <button type="submit">Отправить ответ</button>
+    </form>
+</section>
+{% else %}
+<p class="empty-msg">Чтобы ответить, <a href="{{ url_for('login') }}">войдите</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Привет, {{ session.get('username', 'пользователь') }}!</h1>
+
+<section>
+    <h2 class="section-title">Прогресс обучения</h2>
+    <div class="progress-bar"><div class="progress-fill" style="width: {{ progress_pct|default(0) }}%"></div></div>
+    <p class="progress-text">{{ stats.lessons_completed|default(0) }} из 20 уроков пройдено</p>
+</section>
+
+<section>
+    <h2 class="section-title">Статистика</h2>
+    <div class="card-grid">
+        <div class="stat-card"><strong>{{ progress_pct|default(0) }}%</strong>Прохождение</div>
+        <div class="stat-card"><strong>{{ stats.words|default(0) }}</strong>Слов в словаре</div>
+        <div class="stat-card"><strong>{{ stats.lessons_completed|default(0) }}</strong>Уроков пройдено</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Последние уроки</h2>
+    <ul class="levels">
+        <li><a href="{{ url_for('lesson', lesson_id='a1-1') }}">A1 — Начальный</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='a2-1') }}">A2 — Элементарный</a></li>
+        <li><a href="{{ url_for('lesson', lesson_id='python1') }}">Python — Урок 1</a></li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="section-title">Рекомендации</h2>
+    <p>Рекомендуем продолжить: <a href="{{ url_for('lesson', lesson_id='a2-1') }}" class="quick-btn">Урок A2</a></p>
+</section>
+
+<section>
+    <h2 class="section-title">Быстрый доступ</h2>
+    <div class="quick-buttons">
+        <a href="{{ url_for('lesson', lesson_id='a2-1') }}" class="quick-btn">Продолжить урок</a>
+        <a href="{{ url_for('dictionary') }}" class="quick-btn secondary">Словарь</a>
+        <a href="{{ url_for('training') }}" class="quick-btn secondary">Тренировки</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Словарь{% endblock %}
+{% block content %}
+<h1>Словарь</h1>
+<p class="lesson-desc">Готовый словарь курса с переводом и произношением (как читается по-русски), а также ваш личный словарь.</p>
+
+<section class="dict-course-section">
+    <h2 class="section-title">Готовый словарь курса</h2>
+    <p class="dict-course-intro">Все слова уроков английского и Python: термин, перевод, произношение, пример. Выберите раздел ниже.</p>
+    <div class="dict-filter-row">
+        <label for="dict-section-select">Раздел:</label>
+        <select id="dict-section-select" class="dict-section-select">
+            <option value="">— Выберите раздел —</option>
+            {% for sec in course_sections %}
+            <option value="section-{{ sec.id }}">{{ sec.title }} ({{ sec.words|length }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% for sec in course_sections %}
+    <div class="dict-section-block" id="section-{{ sec.id }}" data-section>
+        <h3 class="dict-section-title">{{ sec.title }}</h3>
+        <div class="table-wrap">
+            <table class="word-table dict-table">
+                <thead>
+                    <tr>
+                        <th>Слово</th>
+                        <th>Перевод</th>
+                        <th>Как читается</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in sec.words %}
+                    <tr>
+                        <td class="dict-word"><code>{{ w.word }}</code></td>
+                        <td>{{ w.translation }}</td>
+                        <td class="dict-pronunciation">{{ w.pronunciation }}</td>
+                        <td class="dict-example"><code>{{ w.example }}</code></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="dict-personal-section">
+    <h2 class="section-title">Добавить в свой словарь</h2>
+    <form method="post" class="add-word-form">
+        <div class="form-row">
+            <input name="word" placeholder="Слово (англ.)" required>
+            <input name="translation" placeholder="Перевод" required>
+        </div>
+        <div class="form-row">
+            <input name="example" placeholder="Пример (необязательно)">
+            <input name="topic" placeholder="Тема (необязательно)">
+        </div>
+        <button type="submit">Добавить</button>
+    </form>
+</section>
+
+<section>
+    <h2 class="section-title">Мои слова <span class="dict-count">({{ words|length }})</span></h2>
+    {% if words %}
+    <div class="words-list">
+        {% for w in words %}
+        <div class="word-card">
+            <div class="word-main">
+                <strong>{{ w.word }}</strong> — {{ w.translation }}
+                {% if w.example %}<br><span class="example">{{ w.example }}</span>{% endif %}
+            </div>
+            <form method="post" action="{{ url_for('delete_word', word_id=w.id) }}" class="word-delete" onsubmit="return confirm('Удалить?')">
+                <button type="submit" class="btn-small">×</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">Пока пусто. Добавьте слово выше или копируйте из готового словаря.</p>
+    {% endif %}
+</section>
+
+<style>
+.dict-course-section { margin-bottom: 2rem; }
+.dict-course-intro { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem; }
+.dict-filter-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.dict-filter-row label { font-weight: 500; }
+.dict-section-select { min-width: 280px; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+.dict-section-block { display: none; margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+.dict-section-block.visible { display: block; }
+.dict-section-title { padding: 1rem 1.25rem; margin: 0; font-size: 1.05rem; background: var(--bg); border-bottom: 1px solid var(--border); color: var(--text); }
+.dict-table { margin: 0; }
+.dict-table thead { background: var(--bg); }
+.dict-table th { padding: 0.65rem 1rem; font-weight: 600; font-size: 0.85rem; text-align: left; border-color: var(--border); }
+.dict-table td { padding: 0.65rem 1rem; border-color: var(--border); vertical-align: top; }
+.dict-table tbody tr:hover { background: var(--bg); }
+.dict-word { font-weight: 500; }
+.dict-pronunciation { color: var(--primary); font-style: italic; min-width: 8rem; }
+.dict-example { font-size: 0.9rem; color: var(--text-muted); }
+.dict-table code { background: transparent; padding: 0; font-size: 0.95em; }
+.dict-personal-section { margin-bottom: 1.5rem; }
+.dict-count { font-weight: normal; color: var(--text-muted); font-size: 0.95rem; }
+</style>
+
+<script>
+(function() {
+    var select = document.getElementById('dict-section-select');
+    var blocks = document.querySelectorAll('[data-section]');
+    function showSection(id) {
+        blocks.forEach(function(b) {
+            b.classList.toggle('visible', b.id === id);
+        });
+    }
+    select.addEventListener('change', function() {
+        showSection(this.value || null);
+    });
+    if (window.location.hash) {
+        var id = window.location.hash.replace('#', '');
+        if (document.getElementById(id)) {
+            select.value = id;
+            showSection(id);
+        }
+    } else if (select.options.length > 1) {
+        select.selectedIndex = 1;
+        showSection(select.value);
+    }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Форум{% endblock %}
+{% block content %}
+<h1>Форум</h1>
+<p class="lesson-desc">Обсуждайте английский для программистов, задавайте вопросы по словам и грамматике, делитесь опытом по Python и переводу документации.</p>
+
+<section class="forum-actions">
+    <div class="forum-filters">
+        <span class="filter-label">Категория:</span>
+        <a href="{{ url_for('forum') }}" class="filter-btn {% if not current_category %}active{% endif %}">Все</a>
+        {% for cat_id, cat_label in categories %}
+        <a href="{{ url_for('forum', category=cat_id) }}" class="filter-btn {% if current_category == cat_id %}active{% endif %}">{{ cat_label.split(' — ')[0] }}</a>
+        {% endfor %}
+    </div>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('forum_new') }}" class="quick-btn">+ Новая тема</a>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="quick-btn secondary">Войти, чтобы создать тему</a>
+    {% endif %}
+</section>
+
+<section class="forum-list">
+    <h2 class="section-title">Темы</h2>
+    {% if topics %}
+    <ul class="topic-list">
+        {% for t in topics %}
+        <li class="topic-item">
+            <a href="{{ url_for('forum_topic', topic_id=t.id) }}" class="topic-link">
+                <span class="topic-cat topic-cat-{{ t.category }}">{{ category_names.get(t.category, t.category) }}</span>
+                <span class="topic-title">{{ t.title }}</span>
+                <span class="topic-meta">{{ t.username }} · {{ t.created_at[:16].replace('T', ' ') if t.created_at else '' }}</span>
+                <span class="topic-replies">{{ t.reply_count }} ответов</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-msg">Пока нет тем. {% if session.get('user_id') %}<a href="{{ url_for('forum_new') }}">Создайте первую</a>{% else %}Войдите, чтобы создать тему.{% endif %}</p>
+    {% endif %}
+</section>
+
+<section class="forum-tips">
+    <h2 class="section-title">Как пользоваться форумом</h2>
+    <ul class="tips-list">
+        <li><strong>Английский</strong> — вопросы по лексике курса, произношению, переводу, грамматике.</li>
+        <li><strong>Python</strong> — обсуждение кода, терминов из уроков, задач.</li>
+        <li><strong>Общее</strong> — советы по обучению, опыт, идеи.</li>
+    </ul>
+</section>
+{% endblock %}

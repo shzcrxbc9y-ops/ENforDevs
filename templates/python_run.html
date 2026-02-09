@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Онлайн запуск кода{% endblock %}
+{% block content %}
+<h1>Онлайн запуск кода</h1>
+
+<section>
+    <h2 class="section-title">Редактор</h2>
+    <textarea id="code" class="code-editor" rows="14" placeholder="Введите код Python...">print("Hello, World!")</textarea>
+    <div style="margin-top:1rem; display:flex; gap:0.5rem">
+        <button onclick="run()" type="button">▶ Запуск</button>
+        <button onclick="save()" type="button" class="secondary">Сохранить</button>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Вывод</h2>
+    <pre id="output" class="code-block" style="min-height:60px"></pre>
+</section>
+
+<script>
+function run() {
+    var out = document.getElementById('output');
+    out.textContent = 'Запуск...';
+    fetch('/api/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({code: document.getElementById('code').value})
+    })
+    .then(r => r.json())
+    .then(d => { out.textContent = d.output || d.error || '(пусто)'; });
+}
+function save() {
+    localStorage.setItem('python-code', document.getElementById('code').value);
+    document.getElementById('output').textContent = 'Сохранено в браузере';
+}
+document.getElementById('code').value = localStorage.getItem('python-code') || 'print("Hello, World!")';
+</script>
+{% endblock %}

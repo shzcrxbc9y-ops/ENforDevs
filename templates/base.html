@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Английский для программистов{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ user_theme|default('light') }}">
+    <header>
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">EN for Devs</a>
+            <nav>
+                <a href="{{ url_for('english') }}">Английский</a>
+                <a href="{{ url_for('python') }}">Python</a>
+                <a href="{{ url_for('dictionary') }}">Словарь</a>
+                <a href="{{ url_for('training') }}">Тренировки</a>
+                <a href="{{ url_for('forum') }}">Форум</a>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('profile') }}">Профиль</a>
+                    <a href="{{ url_for('settings') }}">Настройки</a>
+                    {% if session.get('is_admin') %}<a href="{{ url_for('admin') }}">Админ</a>{% endif %}
+                    <a href="{{ url_for('logout') }}">Выход</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="primary">Вход</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, msg in messages %}
+                    <div class="flash flash-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>EN for Devs — Английский для программистов</p>
+        </div>
+    </footer>
+</body>
+</html>

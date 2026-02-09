@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ url_for('index') }}">← На главную</a>
+</nav>
+<h1>Админ-панель</h1>
+
+<section class="admin-stats">
+    <h2 class="section-title">Общая статистика</h2>
+    <div class="card-grid">
+        <div class="stat-card">
+            <strong>{{ total_users }}</strong>
+            <span>Пользователей</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ total_logins }}</strong>
+            <span>Всего входов</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ logins_today }}</strong>
+            <span>Входов сегодня</span>
+        </div>
+    </div>
+    <p><a href="{{ url_for('admin_users') }}" class="quick-btn secondary">Список пользователей →</a></p>
+</section>
+
+<section>
+    <h2 class="section-title">Последние входы (50)</h2>
+    <div class="table-wrap">
+        <table class="word-table admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Пользователь</th>
+                <th>IP</th>
+                <th>Дата и время</th>
+                <th>User-Agent</th>
+            </tr>
+            {% for row in recent_logins %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td><a href="{{ url_for('admin_users') }}">{{ row.username }}</a></td>
+                <td>{{ row.ip or '—' }}</td>
+                <td>{{ row.created_at[:19].replace('T', ' ') if row.created_at else row.created_at }}</td>
+                <td class="ua-cell">{{ (row.user_agent or '—')[:60] }}{% if (row.user_agent or '')|length > 60 %}…{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% if not recent_logins %}
+    <p class="empty-msg">Записей о входах пока нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

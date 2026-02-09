@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+env/
+
+# DB (локальная)
+*.db
+app.db
+
+# Node (если не нужен в репозитории)
+node_modules/
+npm
+package-lock.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+.env
+.env.local

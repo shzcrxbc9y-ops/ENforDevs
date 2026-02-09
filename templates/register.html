@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-form">
+        <h1>Регистрация</h1>
+        <form method="post">
+            <p><input name="username" placeholder="Логин (мин 3 символа)" required autofocus minlength="3"></p>
+            <p><input name="password" type="password" placeholder="Пароль (мин 4 символа)" required minlength="4"></p>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="link"><a href="{{ url_for('login') }}">Уже есть аккаунт? Вход</a></p>
+    </div>
+</div>
+{% endblock %}

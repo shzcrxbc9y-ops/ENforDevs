@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h1>Профиль</h1>
+
+<section class="profile-header">
+    <div class="profile-avatar">{{ (user_info.username|default('U'))[0]|upper }}</div>
+    <div class="profile-info">
+        <h2 class="profile-username">{{ (user_info.display_name or user_info.username)|default('Пользователь') }}</h2>
+        <p class="profile-meta">
+            В проекте с {{ user_info.created_at[:10] if user_info and user_info.created_at else '—' }}
+            {% if last_login %}
+            · Последний вход: {{ last_login.created_at[:16].replace('T', ' ') if last_login.created_at else last_login.created_at }}
+            {% if last_login.ip %}(IP: {{ last_login.ip }}){% endif %}
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Статистика</h2>
+    <div class="card-grid profile-stats">
+        <div class="stat-card">
+            <strong>{{ stats.words|default(0) }}</strong>
+            <span>Слов в словаре</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ stats.lessons_completed|default(0) }}</strong>
+            <span>Уроков пройдено</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ stats.forum_topics|default(0) }}</strong>
+            <span>Тем на форуме</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ stats.forum_replies|default(0) }}</strong>
+            <span>Ответов на форуме</span>
+        </div>
+    </div>
+    <p class="progress-text">Прогресс по урокам: {{ progress_pct|default(0) }}%</p>
+    <div class="progress-bar"><div class="progress-fill" style="width: {{ progress_pct|default(0) }}%;"></div></div>
+</section>
+
+<section>
+    <h2 class="section-title">Быстрые действия</h2>
+    <div class="quick-buttons">
+        <a href="{{ url_for('dictionary') }}" class="quick-btn secondary">Словарь</a>
+        <a href="{{ url_for('training') }}" class="quick-btn secondary">Тренировки</a>
+        <a href="{{ url_for('forum') }}" class="quick-btn secondary">Форум</a>
+        <a href="{{ url_for('english') }}" class="quick-btn secondary">Уроки английского</a>
+        <a href="{{ url_for('python') }}" class="quick-btn secondary">Уроки Python</a>
+        <a href="{{ url_for('settings') }}" class="quick-btn secondary">Настройки</a>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Активность</h2>
+    <p class="text-muted">Здесь отображается ваша активность: пройденные уроки, добавленные слова и участие в форуме. Продолжайте заниматься, чтобы увеличить прогресс.</p>
+</section>
+{% endblock %}

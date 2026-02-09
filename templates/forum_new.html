@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Новая тема — Форум{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ url_for('forum') }}">← К форуму</a>
+</nav>
+
+<h1>Новая тема</h1>
+<p class="lesson-desc">Задайте вопрос или начните обсуждение. Выберите категорию, чтобы другим было проще найти тему.</p>
+
+<form method="post" class="forum-form">
+    <p>
+        <label for="category">Категория:</label>
+        <select name="category" id="category">
+            {% for cat_id, cat_label in categories %}
+            <option value="{{ cat_id }}">{{ cat_label }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        <label for="title">Заголовок:</label>
+        <input type="text" name="title" id="title" placeholder="Кратко о чём тема" required maxlength="200">
+    </p>
+    <p>
+        <label for="body">Текст:</label>
+        <textarea name="body" id="body" rows="8" placeholder="Опишите вопрос или тему обсуждения..."></textarea>
+    </p>
+    <p>
+        <button type="submit">Создать тему</button>
+        <a href="{{ url_for('forum') }}" class="quick-btn secondary">Отмена</a>
+    </p>
+</form>
+{% endblock %}

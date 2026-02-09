@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson_data.title if lesson_data else level }} — Английский для программистов{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    {% if level == 'python' %}
+    <a href="{{ url_for('python') }}">← К урокам Python</a>
+    {% else %}
+    <a href="{{ url_for('english') }}">← К уровням</a>
+    {% endif %}
+</nav>
+
+<h1>{% if lesson_data %}{{ lesson_data.title }}{% else %}{{ level|upper }}{% endif %}</h1>
+{% if level_data %}<p class="lesson-level">{{ level|upper }} — {{ level_data.title }}</p>{% endif %}
+
+{% if lesson_data %}
+<section class="lesson-block">
+    <h2>Словарь терминов</h2>
+    <p class="lesson-desc">{{ lesson_data.words|length }} терминов с переводом и произношением</p>
+    <div class="table-wrap">
+        <table class="word-table">
+            <tr><th>Термин</th><th>Перевод</th><th>Как читается</th><th>Пример</th></tr>
+            {% for word, trans, pron, example in lesson_data.words %}
+            <tr><td><code>{{ word }}</code></td><td>{{ trans }}</td><td class="pronunciation">{{ pron }}</td><td><code>{{ example }}</code></td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+{% if lesson_data.code %}
+<section class="lesson-block">
+    <h2>Пример кода</h2>
+    <pre class="code-block"><code>{{ lesson_data.code }}</code></pre>
+</section>
+{% endif %}
+
+{% if lesson_data.reading %}
+<section class="lesson-block">
+    <h2>Кратко</h2>
+    <p class="reading-text">{{ lesson_data.reading[0] }}</p>
+    <p class="translation">{{ lesson_data.reading[1] }}</p>
+</section>
+{% endif %}
+{% elif level.startswith('python') %}
+<section class="lesson-block">
+    <h2>Теория</h2>
+    <pre class="code-block"><code>print("Hello, World!")</code></pre>
+    <p><code>print</code> — функция вывода.</p>
+</section>
+{% else %}
+<section class="lesson-block"><p>Урок не найден.</p></section>
+{% endif %}
+
+{% if level != 'python' %}
+<section class="lesson-block">
+    <h2>Аудирование</h2>
+    <p>Аудио • Вопросы после прослушивания</p>
+</section>
+
+<section class="lesson-block">
+    <h2>Разговор</h2>
+    <p>Диалоги • Запись голоса • Повторение</p>
+</section>
+{% endif %}
+
+{% if lesson_data and level_data and lesson_id %}
+<section class="lesson-nav">
+    {% set lessons_list = level_data.lessons %}
+    {% for i in range(lessons_list|length) %}
+        {% if lessons_list[i].id == lesson_id %}
+            {% if i > 0 %}<a href="{{ url_for('lesson', lesson_id=lessons_list[i-1].id) }}" class="quick-btn secondary">← {{ lessons_list[i-1].title }}</a>{% endif %}
+            {% if i < lessons_list|length - 1 %}<a href="{{ url_for('lesson', lesson_id=lessons_list[i+1].id) }}" class="quick-btn">{{ lessons_list[i+1].title }} →</a>{% endif %}
+        {% endif %}
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

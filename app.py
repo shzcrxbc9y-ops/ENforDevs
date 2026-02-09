@@ -10,7 +10,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', os.urandom(24).hex())
 app.config['DATABASE'] = os.path.join(os.path.dirname(__file__), 'app.db')
-app.config['ADMIN_USERNAMES'] = [x.strip() for x in os.environ.get('ADMIN_USERNAMES', '').split(',') if x.strip()]
+app.config['ADMIN_USERNAMES'] = [x.strip() for x in os.environ.get('ADMIN_USERNAMES', 'nurbol').split(',') if x.strip()]
 
 
 @app.context_processor
@@ -86,6 +86,20 @@ def init_db():
         db.execute('ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0')
         db.commit()
     except sqlite3.OperationalError:
+        pass
+    # Пользователь nurbol по умолчанию — админ (создать, если нет)
+    try:
+        cur = db.execute('SELECT id FROM users WHERE username = ?', ('nurbol',))
+        if cur.fetchone() is None:
+            db.execute(
+                'INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 1)',
+                ('nurbol', generate_password_hash('nurbol'))
+            )
+            db.commit()
+        else:
+            db.execute('UPDATE users SET is_admin = 1 WHERE username = ?', ('nurbol',))
+            db.commit()
+    except Exception:
         pass
     # Если нет ни одного админа — сделать первого пользователя админом
     try:

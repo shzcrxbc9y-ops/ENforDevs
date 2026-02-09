@@ -690,6 +690,11 @@ def run_code():
             os.unlink(path)
 
 
-if __name__ == '__main__':
+# Инициализация БД при загрузке приложения (нужно для gunicorn на Render)
+try:
     init_db()
+except Exception:
+    pass
+
+if __name__ == '__main__':
     app.run(debug=True, port=5000)
